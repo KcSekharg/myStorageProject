@@ -32,6 +32,8 @@
 | **22.05** | [legal/ACCEPTABLE_USE_POLICY.md](./legal/ACCEPTABLE_USE_POLICY.md) | Legal |
 | **22.06** | [legal/LAW_ENFORCEMENT.md](./legal/LAW_ENFORCEMENT.md) | Legal |
 | **23** | [../compliance/SOC2_CONTROL_MAPPING.md](../compliance/SOC2_CONTROL_MAPPING.md) | Security, legal |
+| **24** | [BEACHHEAD_STRESS_TEST.md](./BEACHHEAD_STRESS_TEST.md) | CEO, PM, Finance |
+| **25** | [WHATIF_BEACHHEAD.md](./WHATIF_BEACHHEAD.md) | CEO, board, PM |
 
 ### Suggested paths
 
@@ -41,6 +43,7 @@
 | **Launch design partner** | 02 → 15 → 14 → 11 → 16 → 17 |
 | **Host operations** | 07 → 09 → 08 |
 | **Executive weekly** | 02 → 12 → 11 → 15 |
+| **Pick beachhead** | 24 → 25 → 02 §2 → 08 → 15 |
 
 ---
 

@@ -41,6 +41,9 @@ Choose **one** initial segment and own it for 12–18 months, for example:
 
 **One ICP, one SKU, one sales motion.**
 
+**Stress test (margin, legal, sales):** [BEACHHEAD_STRESS_TEST.md](./BEACHHEAD_STRESS_TEST.md) (Doc **24**) — working recommendation: **India SaaS secondary retention** first; EU as partner #2 candidate after interviews.  
+**What-if scenarios (18 months):** [WHATIF_BEACHHEAD.md](./WHATIF_BEACHHEAD.md) (Doc **25**).
+
 ### Validate the beachhead before scaling
 
 Treat the segments above as hypotheses. Before committing to a market or recruiting a large host pool:

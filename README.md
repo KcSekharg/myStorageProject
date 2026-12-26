@@ -34,6 +34,8 @@ CrowdStorage is an early prototype exploring whether storage on managed PCs, Ras
 | 21 | `docs/MOBILE_IOT.md` | Mobile & IoT deployment notes |
 | 22.x | `docs/legal/` | ToS, privacy, host/customer agreements, AUP |
 | 23 | `compliance/SOC2_CONTROL_MAPPING.md` | SOC 2 control mapping (roadmap) |
+| 24 | `docs/BEACHHEAD_STRESS_TEST.md` | Beachhead comparison (India vs EU vs media) |
+| 25 | `docs/WHATIF_BEACHHEAD.md` | What-if A / What-if B scenario futures |
 | — | `scripts/` | `setup`, `run-server`, `run-agent`, `ops-cron` |
 | — | `server/` | Control plane + customer S3-like API |
 | — | `agent/` | Desktop / Pi background agent (Python 3.11+) |
