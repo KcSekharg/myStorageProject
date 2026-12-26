@@ -14,11 +14,11 @@
 | Phase | Name | Customer data | Host payouts | Public marketing |
 |-------|------|---------------|--------------|------------------|
 | **0** | Staging | Synthetic only | Sandbox / off | Internal |
-| **1** | Design partner | **One** signed customer, counsel-approved agreements | Connect sandbox or manual pilot | Named partner only |
+| **1** | Design partner | **One** signed customer; counsel-approved agreements; limited pilot data that is not the sole copy of critical data | Connect sandbox or manual pilot | Named partner only |
 | **2** | Beachhead GA | Paying customers in **one** region/vertical | Live Connect + KYC | Narrow ICP only |
 | **3** | Scale | Expand region/SKU after supply KPIs | Full pool + caps | Per CEO strategy |
 
-**Rule:** Do not enter **Phase 1** until **Phase 0 exit** and **P0 legal gates** below are signed. Do not enter **Phase 2** until **Phase 1** SLOs and first invoice (**PAY-004**) are proven.
+**Rule:** Do not enter **Phase 1** until **Phase 0 exit**, **P0 legal gates**, buyer validation (**GTM-008**), and beachhead selection (**GTM-001**) are complete. Agree on the pilot workload, data classification, restore criteria, and success measures before ingest. Do not use CrowdStorage as the sole copy of irreplaceable or production-critical data during the pilot. Do not enter **Phase 2** until **Phase 1** restore/SLO evidence, the first invoice (**PAY-004**), and a credible unit-economics case are documented.
 
 ```mermaid
 flowchart LR
@@ -70,6 +70,7 @@ Track owners and dates in your run tracker; map items to [BACKLOG.md](./BACKLOG.
 
 | ✓ | ID | Requirement | Owner | Evidence |
 |---|-----|-------------|-------|----------|
+| ☐ | GTM-008 | **Buyer discovery** in no more than two candidate segments before selecting the beachhead | CEO + Demand | Interview notes, recurring customer problem, restore/procurement requirements, and credible pilot interest |
 | ☐ | GTM-001 | **Beachhead** chosen; `BEACHHEAD_REGION` set | CEO + PM | One-pager in [CEO_STRATEGY.md](./CEO_STRATEGY.md) §2 |
 | ☐ | GTM-002 | **Design partner** MSA + security review | CEO + Demand | Signed order + contact tree |
 | ☐ | QA-001 | [TEST_PLAN.md](./TEST_PLAN.md) **design partner sign-off** | QA | M-01–M-10 + installer smoke signed |
@@ -133,7 +134,7 @@ REBUILD_WORKER_ENABLED=true
 |------|--------|
 | 1 | Legal: customer agreement + DPA if required |
 | 2 | Create customer (API or controlled onboard); deliver **API key** out-of-band |
-| 3 | Create initial bucket(s); document tier and SLA in writing |
+| 3 | Create initial bucket(s); document pilot data scope, restore criteria, tier, and SLA in writing |
 | 4 | Optional: fleet enrollment tokens for partner IoT ([DASHBOARDS.md](./DASHBOARDS.md)) |
 | 5 | Finance: Stripe customer + payment method; agree billing calendar |
 
@@ -174,7 +175,7 @@ Proceed only when Phase 1 stable **≥30 days** (adjust per CEO).
 
 | ✓ | ID | KPI | Target |
 |---|-----|-----|--------|
-| ☐ | GTM-003 | Qualified hosts in beachhead | 500 (growth) |
+| ☐ | GTM-003 | Qualified host capacity | Sized to validated demand; expand only after recovery, retention, and margin evidence |
 | ☐ | GTM-004 | Proof pass rate | &gt;70% |
 | ☐ | GTM-006 | Customer unavailability events | &lt;5% / month |
 | ☐ | GTM-007 | Gross margin on storage line | Positive (Finance model + live revenue) |

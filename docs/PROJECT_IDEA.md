@@ -2,7 +2,7 @@
 
 > **Doc 01** · [Document index](./DOCUMENT_INDEX.md)
 
-**One-line:** Turn the world’s **unused disk and bandwidth** into a **distributed cloud**, sold to businesses like object storage (S3/GCS)—with hosts paid for reliable contribution, not for showing up for a day.
+**One-line:** CrowdStorage is building and validating a platform that could coordinate spare storage on managed edge devices into a distributed storage service for a focused business use case.
 
 **Related:** [CEO_STRATEGY.md](./CEO_STRATEGY.md) (how we execute), [ARCHITECTURE.md](./ARCHITECTURE.md) (how it works technically), [PRICING.md](./PRICING.md) (how money flows).
 
@@ -12,7 +12,7 @@
 
 Every connected device with spare storage becomes part of a **single logical data center**—invisible to end users, dependable for customers, and fairly compensated for hosts.
 
-We are not asking consumers to “run a datacenter.” We ask them to **share a slice of disk and uptime** under clear rules; we handle encryption, placement, replication, billing, and support.
+The intended product would let eligible hosts **share a defined slice of disk and uptime** under clear rules; CrowdStorage would coordinate encryption, placement, replication, billing, and support. This operating model and its reliability still need validation.
 
 ---
 
@@ -20,8 +20,8 @@ We are not asking consumers to “run a datacenter.” We ask them to **share a 
 
 | Stakeholder | Mission |
 |-------------|---------|
-| **Customers** | Durable, S3-style storage at competitive economics, with regional spread |
-| **Hosts** | Passive income from idle hardware, with transparent rules and monthly payouts |
+| **Customers** | A tested storage option for a focused workload, with measurable restores and transparent total cost |
+| **Hosts** | A clear, consent-based way to contribute capacity under transparent rules and payout terms |
 | **Company** | Operate the **trust layer**: placement, replication, metering, compliance, payouts |
 
 ---
@@ -41,13 +41,13 @@ We are not asking consumers to “run a datacenter.” We ask them to **share a 
 
 ### For the market
 
-Capacity is **fragmented**; buyers want **one API and one bill**. No one has productized **crowd edge** at enterprise durability standards—because **trust, replication, and economics** are hard.
+Capacity is **fragmented**; buyers want **one API and one bill**. Existing distributed-storage products show that the category is active, but earning buyer trust remains difficult: reliability, replication, support, compliance, and total economics all need evidence.
 
 ---
 
 ## Solution
 
-**CrowdStorage** is a **storage marketplace**:
+**CrowdStorage is exploring a storage marketplace**; the diagram describes the intended product, not a production-ready service:
 
 ```text
 ┌─────────────────┐         ┌──────────────────────┐         ┌─────────────────┐
@@ -60,7 +60,7 @@ Capacity is **fragmented**; buyers want **one API and one bill**. No one has pro
 
 1. **Server (control plane)** — Registers agents, ingests telemetry (disk, network, latency, region, battery), places data, runs wallets and customer APIs.
 2. **Agent (host app)** — Runs in background after setup; user chooses **how many GB** to share; device stores **encrypted replicas** and proves it is still holding them.
-3. **Replication** — Same customer data is copied across **multiple hosts** without naming other hosts to end users, so one device going offline does not lose the object.
+3. **Replication** — The intended design places data across **multiple hosts** without naming other hosts to end users; recovery after host loss must be demonstrated before making durability claims.
 4. **Economics** — Customers pay for **stored GB-months** and **egress**; hosts earn from a **revenue-linked pool** weighted by allocation, uptime, bandwidth, region, and proof-of-storage—not daily cash-out (reduces churn fraud).
 
 ---
@@ -92,7 +92,7 @@ Sell storage like a cloud vendor:
 - **Egress** ($/GB)
 - Optional **API request** metering
 
-Target buyers: companies that would otherwise use **S3, GCS, Azure Blob**, or regional backup/CDN vendors—starting with **one vertical** (backup, archive, media cold storage).
+Target buyers and workloads are **hypotheses to validate**, not a selected market. The initial hypothesis is a focused backup or archive use case where the customer keeps an authoritative copy elsewhere until CrowdStorage has demonstrated recovery and service quality. Select one vertical only after buyer discovery ([CEO_STRATEGY.md](./CEO_STRATEGY.md)).
 
 ### Cost of goods (hosts)
 
@@ -122,18 +122,19 @@ Detail: [PRICING.md](./PRICING.md).
 
 ## What success looks like
 
-### Year 1 (design partner phase)
+### Year 1 (validation and design partner phase)
 
-- One **paying customer** and **hundreds of qualified hosts** in **one region**
-- Demonstrated **re-replication** when hosts drop
-- **Legal + KYC + payout** path live
-- Host **installer** and customer **usage dashboard**, not only CLI/API
+- Repeated buyer evidence for **one workload**, followed by a design partner willing to test it
+- A host cohort sized to that pilot, with reliability and recovery measured before broader recruitment
+- Restore and host-loss results that meet acceptance criteria agreed with the design partner
+- **Legal + KYC + payout** path ready before any applicable production use or host payments
+- Customer and host workflows usable by the pilot participants
 
 ### Year 3 (company phase)
 
 - Multi-region supply, repeatable enterprise sales
 - Positive **gross margin** on storage after payouts and relay
-- Known for **one** wedge (e.g. “affordable immutable backup”) before broad “replace S3” claims
+- Known for **one** validated wedge before considering broader storage workloads
 
 ---
 
@@ -152,9 +153,9 @@ Detail: [PRICING.md](./PRICING.md).
 
 | Alternative | CrowdStorage angle |
 |-------------|-------------------|
-| AWS S3 / GCS / Azure | Undercut or differentiate on **cold/archive + egress** with edge economics |
-| Backblaze B2, Wasabi | Similar buyers; we add **distributed edge** story if durability proven |
-| Filecoin / decentralized storage | We prioritize **enterprise API, SLAs, fiat, legal** over token incentives |
+| AWS S3 / GCS / Azure | Established alternatives; compete only where a specific workload shows better total cost or a meaningful regional/service advantage |
+| Backblaze B2, Wasabi | Established alternatives; a distributed design is not itself a customer benefit without proven recovery, support, and economics |
+| Storj, Sia, Filecoin | Active distributed-storage alternatives; differentiate through a validated customer segment, operating model, and evidence—not simply by claiming decentralization |
 | P2P file apps | We enforce **encryption, replication, metering, ToS** |
 
 ---
@@ -172,19 +173,19 @@ Full risk table: [CEO_STRATEGY.md](./CEO_STRATEGY.md).
 
 ## Elevator pitch (internal / investor)
 
-> **CrowdStorage** aggregates spare disk from PCs and edge devices into encrypted, replicated object storage sold to businesses via a standard API. Hosts earn monthly when they stay online and pass storage proofs; customers get scalable storage without building datacenters. We take a platform fee and own the trust, placement, and billing layer.
+> **CrowdStorage is validating** whether a managed network of edge devices can serve a focused business storage workload. The team is testing customer demand, recovery behavior, trust requirements, and fully loaded cost before making production or savings claims.
 
 ---
 
 ## Elevator pitch (host — one sentence)
 
-> Install our small background app, choose how much unused disk to share, stay online, and get paid monthly—your drive only holds encrypted copies, not other people’s readable files.
+> CrowdStorage is testing a consent-based way to contribute managed device storage. Capacity, privacy protections, eligibility, and any compensation will be clearly explained before a host is asked to participate.
 
 ---
 
 ## Elevator pitch (customer — one sentence)
 
-> S3-compatible storage backed by a distributed edge network—with metering, tiers, and durability built on automatic replication across independent hosts.
+> We are exploring a distributed storage option for a specific business workload. Before offering a service, we will agree on restore, security, and service criteria and show how the pilot performs against them.
 
 ---
 

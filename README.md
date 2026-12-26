@@ -1,6 +1,8 @@
-# CrowdStorage — Distributed edge storage marketplace
+# CrowdStorage — Distributed edge storage prototype
 
-CrowdStorage maps unused storage on phones, laptops, Raspberry Pis, and other networked devices into a single logical object store (S3/GCS-style) for business customers. Agents run in the background, report telemetry, hold encrypted shards, and earn wallet credits based on uptime, region, bandwidth, and allocated capacity.
+CrowdStorage is an early prototype exploring whether storage on managed PCs, Raspberry Pis, and other edge devices can support a focused business storage workload. The intended platform coordinates agents, encrypted data placement, telemetry, customer APIs, and host accounting; reliable recovery, buyer demand, legal readiness, and production economics still need validation.
+
+**Status:** Not production-ready. Use synthetic data in local or staging environments only; follow the [go-live gates](docs/GO_LIVE_PLAN.md) before any production customer data or external service claims.
 
 ## Repository layout
 

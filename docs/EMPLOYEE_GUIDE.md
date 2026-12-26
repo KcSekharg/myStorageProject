@@ -5,7 +5,7 @@
 **Audience:** Everyone at the company — from CEO to QA — in one shared reference for **who we are**, **how we work**, **what each role owns**, and **where to find truth** in docs and product.
 
 **Status:** Internal draft. Update after beachhead selection, hiring, and counsel sign-off.  
-**Product baseline:** Control plane **v0.6** (see [CEO_IMPLEMENTATION.md](./CEO_IMPLEMENTATION.md)).
+**Product baseline:** Repository **v0.7 prototype**; use only synthetic data until the [go-live gates](./GO_LIVE_PLAN.md) are satisfied.
 
 **Related:** [PROJECT_IDEA.md](./PROJECT_IDEA.md) (vision), [CEO_STRATEGY.md](./CEO_STRATEGY.md) (strategy & OKRs), [PRICING.md](./PRICING.md) (money), [DASHBOARDS.md](./DASHBOARDS.md) (web apps).
 

@@ -25,7 +25,8 @@ Tracked work not yet **done** or not **go-live**. Engineering “built” items 
 | PAY-002 | ◐ | **Stripe Connect** (or compliant rail) for host KYC + payouts | Finance + Platform | `POST /agents/me/payout/connect-link` |
 | PAY-003 | ◐ | **Disputes / chargeback** playbook + tooling hooks | Finance + Demand | `charge.dispute.created` → `billing_disputes` + admin list |
 | OPS-001 | ☐ | **Production deploy** per [PRODUCTION_TOPOLOGY.md](./PRODUCTION_TOPOLOGY.md) (Postgres, external blobs, no public bootstrap) | SRE | Recipe in repo; env-specific |
-| GTM-001 | ☐ | **Select beachhead** (region + vertical); set `BEACHHEAD_REGION` / messaging | CEO + PM | One ICP per [CEO_STRATEGY.md](./CEO_STRATEGY.md) §2 |
+| GTM-008 | ☐ | **Validate buyer demand** in no more than two candidate segments | CEO + Demand | 10–15 buyer interviews; record current solution, pain, restore needs, procurement blockers, and pilot willingness; complete before locking GTM-001 or scaling host recruitment |
+| GTM-001 | ☐ | **Select beachhead** (region + vertical); set `BEACHHEAD_REGION` / messaging | CEO + PM | Choose from documented discovery evidence; one ICP per [CEO_STRATEGY.md](./CEO_STRATEGY.md) §2 |
 | GTM-002 | ☐ | **Design partner** signed + first real payloads (after LEG-001/002) | CEO + Demand | Q1 OKR |
 
 ---
@@ -34,7 +35,7 @@ Tracked work not yet **done** or not **go-live**. Engineering “built” items 
 
 | ID | Status | Task | Owner | Notes |
 |----|--------|------|-------|-------|
-| GTM-003 | ☐ | **500 qualified hosts** in beachhead region | Supply + Growth | Q2 OKR |
+| GTM-003 | ☐ | **Qualified host cohort sized to design-partner demand** | Supply + Growth | Defer a 500-host growth target until validated demand, pilot recovery, retention, and unit economics justify expansion |
 | GTM-004 | ☐ | **>70% proof pass rate** sustained (monitor `/admin/metrics`) | Supply + SRE | Measured in prod |
 | OPS-002 | ☐ | Operate **rebuild median &lt;24h** SLO | SRE | Metric exists; ops target |
 | PAY-004 | ☐ | **First paying customer invoice** end-to-end (PAY-001 + usage) | Finance + Demand | Pool logic + tests in repo |

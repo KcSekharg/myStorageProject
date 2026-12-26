@@ -31,7 +31,7 @@ Live Stripe Billing + Connect; KYC provider integration; disputes process.
 Customer API key rotation UI; RBAC / SSO for company console; branded email verify on onboard.
 
 ### GTM & OKRs
-Beachhead, design partner, 500 hosts, proof pass SLO, reference customers, gross margin — see [CEO_STRATEGY.md](./CEO_STRATEGY.md) §10 (☐ items).
+Buyer discovery, beachhead selection, design partner, pilot-sized host cohort, proof pass SLO, reference customers, and gross margin — see [CEO_STRATEGY.md](./CEO_STRATEGY.md) §10 and [BACKLOG.md](./BACKLOG.md) (`GTM-008` and related items).
 
 ### De-prioritized
 Full S3 API, erasure coding, CSAM/flagger integrations (see **DEP-*** in [BACKLOG.md](./BACKLOG.md)).

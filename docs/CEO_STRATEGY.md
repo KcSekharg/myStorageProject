@@ -14,10 +14,10 @@ A **two-sided marketplace**:
 
 | Side | Who | Value |
 |------|-----|--------|
-| **Supply** | Hosts (PC, Pi, edge boxes) | Earn for allocated, reliable storage + bandwidth |
-| **Demand** | Businesses | S3-style storage with edge economics and regional spread |
+| **Supply** | Prospective hosts (managed PCs, Pis, edge boxes) | Contribute capacity under clear consent and operating terms; any compensation depends on validated economics and live payout readiness |
+| **Demand** | Prospective business customers | A focused workload to validate against restore, security, support, and total-cost requirements |
 
-The codebase is a **control plane + agent MVP** (**v0.6** in repo). The company must add **counsel-signed legal, live billing/payouts, and focused go-to-market execution** on top of shipped durability and dashboards ([CEO_IMPLEMENTATION.md](./CEO_IMPLEMENTATION.md)).
+The repository is a **v0.7 control-plane, agent, and web-app prototype**. A working prototype and dashboards do not by themselves prove production durability or commercial readiness. Legal approval, production operations, live billing/payouts, and focused go-to-market validation remain necessary ([BACKLOG.md](./BACKLOG.md), [GO_LIVE_PLAN.md](./GO_LIVE_PLAN.md)).
 
 ---
 
@@ -25,11 +25,11 @@ The codebase is a **control plane + agent MVP** (**v0.6** in repo). The company 
 
 ### Do not lead with “cheaper S3”
 
-Hyperscalers win on **standard hot** object storage. CrowdStorage should win where buyers care about:
+Established clouds and distributed-storage products already serve this market. CrowdStorage must not claim price, reliability, or differentiation until it has measured evidence. Validate whether a focused workload has a real unmet need, such as:
 
-- **Cost at rest** (archive, backup, infrequent access)
-- **Regional / sovereignty** narratives (data spread, residency-friendly placement)
-- **Egress economics** (CDN origin spillover, large restore patterns)
+- **Predictable restore behavior** for a defined backup or archive workflow
+- **Fully loaded cost** for a particular usage pattern, including replicas, egress, repairs, and support
+- **Managed regional capacity** where buyers have a concrete placement or operational requirement
 
 ### Beachhead (pick one)
 
@@ -41,13 +41,24 @@ Choose **one** initial segment and own it for 12–18 months, for example:
 
 **One ICP, one SKU, one sales motion.**
 
+### Validate the beachhead before scaling
+
+Treat the segments above as hypotheses. Before committing to a market or recruiting a large host pool:
+
+- Interview **10–15 prospective buyers** across no more than two candidate segments; record their current solution, actual pain, restore expectations, procurement blockers, and willingness to run a pilot.
+- Speak with prospective host operators about network quality, device control, uptime, support, and the real cost of supplying capacity.
+- Choose a beachhead only when the evidence identifies a repeated, urgent workload and at least one credible design-partner candidate. Compliments and survey interest alone are not purchase evidence.
+- Define the pilot's workload, data classification, restore targets, security requirements, and success criteria with the partner before implementation or external claims.
+
+The initial pilot should be a **secondary copy or recoverable dataset**, not the only copy of irreplaceable or production-critical data. Do not recruit hundreds of hosts until a partner workload and the required capacity are understood.
+
 ### Host supply: controlled before broad
 
 | Phase | Host types |
 |-------|------------|
-| **Now** | Windows/Linux with wired network; Raspberry Pi via partners |
-| **Later** | Fleet / SMB managed devices |
-| **Last** | Consumer mobile (background limits, fraud, support cost) |
+| **Pilot** | Managed Windows/Linux devices and partner-operated Raspberry Pis with known connectivity and an accountable operator |
+| **Later** | Additional managed SMB fleets, only where the pilot requires them |
+| **Last** | Broad consumer and mobile supply (background limits, fraud, support cost) |
 
 Public messaging should match what we can **support and meter**, not “every device in the world” on day one.
 
@@ -57,7 +68,7 @@ Public messaging should match what we can **support and meter**, not “every de
 
 | Current state | Required change |
 |---------------|-----------------|
-| [TERMS_OUTLINE.md](./TERMS_OUTLINE.md) only | Full **Terms of Service**, **Privacy Policy**, **Host Agreement**, **Customer Agreement** |
+| Drafts in [docs/legal/](./legal/) and [TERMS_OUTLINE.md](./TERMS_OUTLINE.md) | Counsel-reviewed **Terms of Service**, **Privacy Policy**, **Host Agreement**, and **Customer Agreement** |
 | Replication described internally | Legally disclose **encrypted fragments on third-party devices**; keep UX simple |
 | Admin suspend/wipe in API | Written **AUP**, abuse process, **law-enforcement** playbook |
 | KYC admin hook | Production **KYC + payouts** (e.g. Stripe Connect, Wise, local compliant rails) |
@@ -72,7 +83,7 @@ Durability and buyer trust beat new API surface.
 
 ### P0 — Durability and operations
 
-1. **Rebuild queue** when agents go offline (today: placement + wipe; need automatic re-replication and tracking).
+1. **Validate rebuild and re-replication end to end** when agents go offline; implementation must be exercised in staging and its recovery behavior measured before a service claim.
 2. **SLA-facing dashboard** for customers: logical bytes, tier, active replicas, restore status.
 3. **Proof-of-storage** at scale: audit metrics, payout impact, host warnings before suspension.
 
@@ -111,6 +122,8 @@ See [PRICING.md](./PRICING.md) for list prices. Executive ownership requires **l
 | **Host half-life** | Churn drives rebuild cost and durability risk |
 | **Egress + relay** | NAT-heavy hosts need **priced relay GB**—do not silently absorb |
 | **Replication factor** | 3× / 5× directly hits margin and host pool |
+| **Recovery cost** | Host loss, re-replication traffic, failed restores, and support affect actual cost and trust |
+| **Delivered storage cost** | Compare total cost per successfully stored and restored workload—not nominal disk cost alone |
 
 ### Payout philosophy
 
@@ -177,6 +190,7 @@ PC repair chains, ISPs, universities, MSPs—**B2B2C host acquisition** instead 
 - 7-day host retention
 - Proof-of-storage **pass rate**
 - Mean time to recover replica count after host loss
+- Restore success rate and restore time against the design partner's agreed criteria
 
 ### Demand
 
@@ -205,11 +219,11 @@ PC repair chains, ISPs, universities, MSPs—**B2B2C host acquisition** instead 
 | **One public pricing tier** at launch | Prove restore SLA before archive SKUs |
 | Brand earnings as **monthly bank transfer**, not “crypto wallet” | Compliance and trust |
 | **Cap host payouts** early | Fraud and gaming |
-| **Design partner program** | One paying customer + ~500 hosts in **one region** before “global” launch |
+| **Design partner program** | Validate one workload and run a measured pilot with a host cohort sized to it; expand supply only after restore, retention, and margin evidence |
 
 ---
 
-## 10. Quarterly OKRs (Year 1) — engineering status v0.6
+## 10. Quarterly OKRs (Year 1) — engineering status v0.7
 
 Legend: ✅ engineering in repo · ☐ legal/ops/sales · ◐ partial (config/go-live)
 
@@ -220,16 +234,18 @@ Legend: ✅ engineering in repo · ☐ legal/ops/sales · ◐ partial (config/go
   - ☐ **KR:** KYC/payout path selected and integrated (Stripe Connect / Wise)  
   - ✅ **KR:** Prod deploy recipe: TLS/mTLS ([API_GATEWAY.md](./API_GATEWAY.md)), no public admin/bootstrap ([PRODUCTION_TOPOLOGY.md](./PRODUCTION_TOPOLOGY.md))  
 - **O:** Prove durability story to one design partner  
-  - ✅ **KR:** Rebuild queue + background worker live  
-  - ✅ **KR:** Median re-replica metric (`/admin/unit-economics`, Prometheus); target &lt;24h is **ops SLO**  
-  - ✅ **KR:** Customer onboarding (`/onboard/customer`) + company console (`/app/company`) + SLA API  
+  - ☐ **KR:** Design partner's workload and restore acceptance criteria documented before pilot
+  - ☐ **KR:** Host-loss and restore drills pass the agreed pilot criteria; results retained as evidence
+  - ✅ **KR:** Rebuild queue + background worker implemented; staging drills and operating SLO evidence still required
+  - ✅ **KR:** Median re-replica metric (`/admin/unit-economics`, Prometheus); target &lt;24h is **ops SLO**, not a demonstrated production guarantee
+  - ✅ **KR:** Customer onboarding (`/onboard/customer`) + company console (`/app/company`) + SLA API implemented; production readiness remains gated
   - ✅ **KR:** IoT fleet enrollment for design partners ([DASHBOARDS.md](./DASHBOARDS.md))  
 
 ### Q2 — Supply in one region
 
 - **O:** Repeatable host onboarding  
   - ✅ **KR:** Installers: `.deb`, Windows `.exe`, WiX **MSI** template, Pi **cloud-init** image recipe  
-  - ☐ **KR:** 500 qualified hosts (growth)  
+  - ☐ **KR:** Pilot host capacity matches validated design-partner demand; defer broad growth until recovery, retention, and margin evidence
   - ☐ **KR:** &gt;70% proof pass rate (measured via `/admin/metrics`)  
 - **O:** Revenue-linked payouts  
   - ◐ **KR:** Pool logic + tests (`revenue_pool.py`); **first customer invoice** needs Stripe go-live  

@@ -1,0 +1,124 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 3798 >>
+stream
+0.08 0.16 0.28 rg 0 760 612 32 re f
+0.02 0.55 0.53 rg 42 760 5 32 re f
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 48.0 702.0 Tm (CROWDSTORAGE) Tj ET
+0.080 0.160 0.280 rg BT /F2 29 Tf 1 0 0 1 48.0 660.0 Tm (The project idea) Tj ET
+0.370 0.420 0.470 rg BT /F1 12 Tf 1 0 0 1 48.0 637.0 Tm (Turning managed edge-device capacity into a useful storage option.) Tj ET
+0.020 0.550 0.530 rg BT /F2 10 Tf 1 0 0 1 48.0 588.0 Tm (IN A NUTSHELL) Tj ET
+0.160 0.200 0.250 rg BT /F1 11 Tf 1 0 0 1 48.0 566.0 Tm (CrowdStorage is exploring a platform that coordinates spare storage on managed PCs,) Tj ET
+0.160 0.200 0.250 rg BT /F1 11 Tf 1 0 0 1 48.0 550.6 Tm (Raspberry Pis, and other edge devices. The goal is to make that distributed capacity) Tj ET
+0.160 0.200 0.250 rg BT /F1 11 Tf 1 0 0 1 48.0 535.2 Tm (usable for a focused business storage workload, while the platform coordinates data) Tj ET
+0.160 0.200 0.250 rg BT /F1 11 Tf 1 0 0 1 48.0 519.8 Tm (placement, reliability, usage, and the host experience.) Tj ET
+0.020 0.550 0.530 rg BT /F2 10 Tf 1 0 0 1 48.0 492.4 Tm (HOW IT IS INTENDED TO WORK) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 469.4 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 470.9 Tm (A business customer stores or retrieves data through a familiar cloud-storage style) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 455.9 Tm (interface.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 435.4 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 436.9 Tm (A participating host chooses a storage limit and runs an agent that contributes) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 421.9 Tm (eligible capacity.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 401.4 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 402.9 Tm (The platform coordinates encrypted data placement, copies, usage records, and service) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 387.9 Tm (operations.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 367.4 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 368.9 Tm (Recovery is designed to continue when a device goes offline; this behavior must be) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 353.9 Tm (tested and measured.) Tj ET
+0.020 0.550 0.530 rg BT /F2 10 Tf 1 0 0 1 48.0 329.4 Tm (WHO IT COULD HELP) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 306.4 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 307.9 Tm (Businesses that need a focused backup or archive option and can evaluate it against) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 292.9 Tm (their current approach.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 272.4 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 273.9 Tm (Device operators who want a clearly scoped, consent-based way to contribute managed) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 258.9 Tm (capacity.) Tj ET
+0.020 0.550 0.530 rg BT /F2 10 Tf 1 0 0 1 48.0 234.4 Tm (WHAT MATTERS) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 48.0 212.9 Tm (The idea only works if it earns trust: customers need dependable restores and clear service) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 48.0 198.2 Tm (terms; hosts need control over their devices and transparent participation rules.) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 48.0 183.5 Tm (CrowdStorage is an early prototype, so its recovery behavior, customer fit, and economics) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 48.0 168.8 Tm (still need validation.) Tj ET
+0.80 0.84 0.87 RG 48 40 m 564 40 l S
+0.370 0.420 0.470 rg BT /F1 8 Tf 1 0 0 1 48.0 30.0 Tm (CROWDSTORAGE  |  PROJECT IDEA + CONTRIBUTING) Tj ET
+0.370 0.420 0.470 rg BT /F1 8 Tf 1 0 0 1 542.0 30.0 Tm (1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3987 >>
+stream
+0.08 0.16 0.28 rg 0 760 612 32 re f
+0.02 0.55 0.53 rg 42 760 5 32 re f
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 48.0 702.0 Tm (HOW TO TAKE PART) Tj ET
+0.080 0.160 0.280 rg BT /F2 27 Tf 1 0 0 1 48.0 662.0 Tm (Ways to contribute) Tj ET
+0.370 0.420 0.470 rg BT /F1 11 Tf 1 0 0 1 48.0 640.0 Tm (Start with what you know; one small contribution is a great first step.) Tj ET
+0.020 0.550 0.530 rg BT /F2 10 Tf 1 0 0 1 48.0 599.0 Tm (CHOOSE A CONTRIBUTION THAT FITS) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 576.0 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 577.5 Tm (Engineering: take a small, well-scoped issue in the server, device agent, or mobile) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 562.5 Tm (app; add or improve a test.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 542.0 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 543.5 Tm (Testing and UX: try setup or onboarding in a local/staging environment and report) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 528.5 Tm (confusing steps or failures.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 508.0 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 509.5 Tm (Product research: talk with potential customers or host operators and summarize their) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 494.5 Tm (needs, concerns, and open questions.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 474.0 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 475.5 Tm (Operations: review setup, monitoring, recovery, or deployment steps and identify what) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 460.5 Tm (is unclear or fragile.) Tj ET
+0.020 0.550 0.530 rg BT /F2 10 Tf 1 0 0 1 48.0 436.0 Tm (A SIMPLE FIRST CONTRIBUTION) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 413.0 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 414.5 Tm (1. Get oriented: read the project overview and ask for a short walkthrough of the) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 399.5 Tm (current prototype.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 379.0 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 380.5 Tm (2. Agree on one task: define the outcome, expected effort, and a person to contact when) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 365.5 Tm (blocked.) Tj ET
+0.020 0.550 0.530 rg BT /F2 12 Tf 1 0 0 1 50.0 345.0 Tm (*) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 346.5 Tm (3. Share what you learn: send feedback, a test report, or a pull request; then decide) Tj ET
+0.160 0.200 0.250 rg BT /F1 10.5 Tf 1 0 0 1 65.0 331.5 Tm (together whether to continue.) Tj ET
+0.020 0.550 0.530 rg BT /F2 10 Tf 1 0 0 1 48.0 307.0 Tm (AN INVITATION YOU CAN SHARE) Tj ET
+0.920 0.960 0.960 rg 48 211.0 516 82 re f
+0.080 0.160 0.280 rg BT /F1 10.2 Tf 1 0 0 1 62.0 271.8 Tm (I am working on CrowdStorage, an early project exploring whether spare) Tj ET
+0.080 0.160 0.280 rg BT /F1 10.2 Tf 1 0 0 1 62.0 256.8 Tm (storage on managed devices can support a focused business use case.) Tj ET
+0.080 0.160 0.280 rg BT /F1 10.2 Tf 1 0 0 1 62.0 241.8 Tm (Would you be open to a short walkthrough and honest feedback? If it) Tj ET
+0.080 0.160 0.280 rg BT /F1 10.2 Tf 1 0 0 1 62.0 226.8 Tm (interests you, we can pick one small way to contribute that fits your skills.) Tj ET
+0.020 0.550 0.530 rg BT /F2 10 Tf 1 0 0 1 48.0 180.0 Tm (BEFORE ANYONE STARTS) Tj ET
+0.370 0.420 0.470 rg BT /F1 10.3 Tf 1 0 0 1 48.0 158.7 Tm (Agree on the task, time commitment, repository access, and how the work will be credited.) Tj ET
+0.370 0.420 0.470 rg BT /F1 10.3 Tf 1 0 0 1 48.0 144.3 Tm (Participation is optional; a feedback conversation is valuable on its own.) Tj ET
+0.80 0.84 0.87 RG 48 40 m 564 40 l S
+0.370 0.420 0.470 rg BT /F1 8 Tf 1 0 0 1 48.0 30.0 Tm (CROWDSTORAGE  |  PROJECT IDEA + CONTRIBUTING) Tj ET
+0.370 0.420 0.470 rg BT /F1 8 Tf 1 0 0 1 542.0 30.0 Tm (2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000004122 00000 n 
+0000004258 00000 n 
+0000008297 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+8433
+%%EOF
