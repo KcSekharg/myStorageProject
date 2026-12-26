@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrowdStorage Customer SLA</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; }
+    .degraded { color: #b45309; }
+    .ok { color: #047857; }
+    input { width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>Customer SLA dashboard</h1>
+  <p>Encrypted fragments on third-party devices — see <a href="/legal/customer-agreement">customer agreement</a>.</p>
+  <label>API base URL<br><input id="base" /></label>
+  <label>API key (X-Api-Key)<br><input id="key" type="password" /></label>
+  <p>
+    <button id="save">Save</button>
+    <button id="refresh">Refresh SLA</button>
+  </p>
+  <pre id="summary"></pre>
+  <table>
+    <thead><tr><th>Key</th><th>Replicas</th><th>Rebuild</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <script>
+    const baseEl = document.getElementById('base');
+    const keyEl = document.getElementById('key');
+    baseEl.value = localStorage.getItem('cs_c_base') || 'http://127.0.0.1:8000';
+    keyEl.value = localStorage.getItem('cs_c_key') || '';
+    document.getElementById('save').onclick = () => {
+      localStorage.setItem('cs_c_base', baseEl.value);
+      localStorage.setItem('cs_c_key', keyEl.value);
+    };
+    async function sla() {
+      const r = await fetch(baseEl.value.replace(/\/$/, '') + '/api/v1/storage/customers/me/sla-dashboard', {
+        headers: { 'X-Api-Key': keyEl.value },
+      });
+      return r.json();
+    }
+    document.getElementById('refresh').onclick = async () => {
+      const data = await sla();
+      document.getElementById('summary').textContent = JSON.stringify({
+        logical_gb: data.logical_gb,
+        object_count: data.object_count,
+        invoice_estimate: data.invoice_estimate,
+      }, null, 2);
+      const tbody = document.getElementById('rows');
+      tbody.innerHTML = '';
+      for (const o of data.objects || []) {
+        const tr = document.createElement('tr');
+        const cls = o.restore_status === 'available' ? 'ok' : 'degraded';
+        tr.innerHTML = `<td>${o.key}</td><td>${o.active_replicas}/${o.replica_target}</td>` +
+          `<td>${o.pending_rebuild_tasks || 0}</td><td class="${cls}">${o.restore_status}</td>`;
+        tbody.appendChild(tr);
+      }
+    };
+  </script>
+</body>
+</html>

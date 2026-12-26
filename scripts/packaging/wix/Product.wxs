@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="CrowdStorage Agent" Language="1033" Version="0.5.0"
+           Manufacturer="CrowdStorage" UpgradeCode="c9f4e2a1-6b3d-4e8a-9f1c-2d7e8a4b5c6d">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version is installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Feature Id="ProductFeature" Title="CrowdStorage Agent" Level="1">
+      <ComponentGroupRef Id="AgentFiles" />
+    </Feature>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="CrowdStorageAgent">
+          <Component Id="AgentExe" Guid="*">
+            <File Id="CrowdStorageAgentExe" Source="..\..\..\dist\CrowdStorageAgent\CrowdStorageAgent.exe" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <ComponentGroup Id="AgentFiles">
+      <ComponentRef Id="AgentExe" />
+    </ComponentGroup>
+  </Product>
+</Wix>

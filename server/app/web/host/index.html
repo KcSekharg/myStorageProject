@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrowdStorage Host Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+  </style>
+  </head>
+<body>
+  <h1>CrowdStorage Host</h1>
+  <p>Monthly bank-style earnings · not a crypto wallet</p>
+  <label>API base URL<br><input id="base" style="width:100%" placeholder="http://127.0.0.1:8000" /></label>
+  <p></p>
+  <label>Agent token<br><input id="token" type="password" style="width:100%" /></label>
+  <p></p>
+  <button id="save">Save locally</button>
+  <button id="refresh">Refresh</button>
+  <button id="rotate">Rotate token</button>
+  <pre id="out">Connect token from onboarding.</pre>
+  <script>
+    const baseEl = document.getElementById('base');
+    const tokenEl = document.getElementById('token');
+    const out = document.getElementById('out');
+    baseEl.value = localStorage.getItem('cs_base') || 'http://127.0.0.1:8000';
+    tokenEl.value = localStorage.getItem('cs_token') || '';
+    document.getElementById('save').onclick = () => {
+      localStorage.setItem('cs_base', baseEl.value);
+      localStorage.setItem('cs_token', tokenEl.value);
+      out.textContent = 'Saved.';
+    };
+    async function api(path, opts = {}) {
+      const r = await fetch(baseEl.value.replace(/\/$/, '') + path, {
+        ...opts,
+        headers: {
+          Authorization: 'Bearer ' + tokenEl.value,
+          'Content-Type': 'application/json',
+          ...(opts.headers || {}),
+        },
+      });
+      const t = await r.text();
+      try { return JSON.parse(t); } catch { return t; }
+    }
+    document.getElementById('refresh').onclick = async () => {
+      const wallet = await api('/api/v1/agents/me/wallet');
+      const score = await api('/api/v1/agents/me/score-breakdown');
+      const me = await api('/api/v1/agents/me');
+      const warnings = (me && me.proof_failures >= 2)
+        ? [`Proof failures: ${me.proof_failures}`]
+        : [];
+      out.textContent = JSON.stringify({ me, wallet, score, warnings }, null, 2);
+      if (warnings.length) out.style.border = '2px solid #b45309';
+      else out.style.border = '';
+    };
+    document.getElementById('rotate').onclick = async () => {
+      const rot = await api('/api/v1/agents/me/rotate-token', { method: 'POST' });
+      if (rot.agent_token) {
+        tokenEl.value = rot.agent_token;
+        localStorage.setItem('cs_token', rot.agent_token);
+      }
+      out.textContent = JSON.stringify(rot, null, 2);
+    };
+  </script>
+</body>
+</html>

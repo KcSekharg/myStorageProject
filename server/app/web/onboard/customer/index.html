@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer onboarding — CrowdStorage</title>
+  <link rel="stylesheet" href="/web/shared/app.css" />
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h1>Customer onboarding</h1>
+      <nav class="nav">
+        <a href="/legal/customer-agreement">Agreement</a>
+        <a href="/legal/privacy">Privacy</a>
+      </nav>
+    </header>
+    <div class="steps" id="steps"></div>
+    <div id="panel-welcome" class="card">
+      <h2>Welcome</h2>
+      <p>Register your company for edge-distributed object storage. Data is encrypted; fragments may reside on qualified host devices.</p>
+      <button type="button" id="btn-start">Start</button>
+    </div>
+    <div id="panel-org" class="card hidden">
+      <h2>Organization</h2>
+      <label>Company name<input id="company" placeholder="Acme IoT Ltd" /></label>
+      <label style="margin-top:0.75rem">Contact email<input id="email" type="email" placeholder="ops@acme.com" /></label>
+      <label style="margin-top:0.75rem">First bucket (optional)<input id="bucket" placeholder="iot-backups" /></label>
+      <label style="margin-top:0.75rem"><input type="checkbox" id="terms" style="width:auto" /> I accept the <a href="/legal/customer-agreement" target="_blank">Customer Agreement</a></label>
+      <p style="margin-top:1rem"><button type="button" id="btn-org-next">Continue</button></p>
+    </div>
+    <div id="panel-key" class="card hidden">
+      <h2>API credentials</h2>
+      <div class="alert">Copy your API key now. It will not be shown again.</div>
+      <label>API base URL<input id="base" /></label>
+      <label style="margin-top:0.75rem">API key (X-Api-Key)<input id="apikey" readonly class="mono" /></label>
+      <p style="margin-top:1rem">
+        <button type="button" id="btn-copy">Copy key</button>
+        <button type="button" class="secondary" id="btn-finish">Open company console</button>
+      </p>
+    </div>
+    <p id="err" style="color:var(--danger)"></p>
+  </div>
+  <script>
+    const baseEl = document.getElementById('base');
+    baseEl.value = localStorage.getItem('cs_api_base') || location.origin;
+    const stepEls = ['Welcome', 'Organization', 'API key'];
+    const steps = document.getElementById('steps');
+    let step = 0;
+    function renderSteps() {
+      steps.innerHTML = stepEls.map((s, i) => `<span class="step ${i === step ? 'active' : ''}">${i + 1}. ${s}</span>`).join('');
+    }
+    function show(id) {
+      ['panel-welcome', 'panel-org', 'panel-key'].forEach(p => document.getElementById(p).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+    document.getElementById('btn-start').onclick = () => { step = 1; renderSteps(); show('panel-org'); };
+    document.getElementById('btn-org-next').onclick = async () => {
+      const err = document.getElementById('err');
+      err.textContent = '';
+      if (!document.getElementById('terms').checked) { err.textContent = 'Accept terms to continue'; return; }
+      const body = {
+        company_name: document.getElementById('company').value.trim(),
+        contact_email: document.getElementById('email').value.trim(),
+        terms_accepted: true,
+        initial_bucket: document.getElementById('bucket').value.trim() || null,
+      };
+      const r = await fetch(baseEl.value.replace(/\/$/, '') + '/api/v1/customers/onboard', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const t = await r.text();
+      let data;
+      try { data = JSON.parse(t); } catch { err.textContent = t; return; }
+      if (!r.ok) { err.textContent = data.detail || t; return; }
+      localStorage.setItem('cs_api_base', baseEl.value);
+      localStorage.setItem('cs_customer_key', data.api_key);
+      document.getElementById('apikey').value = data.api_key;
+      step = 2; renderSteps(); show('panel-key');
+    };
+    document.getElementById('btn-copy').onclick = () => navigator.clipboard.writeText(document.getElementById('apikey').value);
+    document.getElementById('btn-finish').onclick = () => { location.href = '/app/company'; };
+    renderSteps();
+  </script>
+</body>
+</html>

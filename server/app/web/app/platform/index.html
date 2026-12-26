@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Platform — IoT device registry</title>
+  <link rel="stylesheet" href="/web/shared/app.css" />
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h1>CrowdStorage platform — IoT registry</h1>
+      <nav class="nav"><a href="/leadership">Leadership</a></nav>
+    </header>
+    <div class="card">
+      <label>API base<input id="base" /></label>
+      <label style="margin-top:0.5rem">Admin key<input id="key" type="password" /></label>
+      <button type="button" id="load" style="margin-top:0.75rem">Load all devices</button>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Agent</th><th>Platform</th><th>Status</th><th>Enrolled</th><th>Region</th><th>GB</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="err" style="color:var(--danger)"></p>
+  </div>
+  <script>
+    const baseEl = document.getElementById('base');
+    const keyEl = document.getElementById('key');
+    baseEl.value = localStorage.getItem('cs_l_base') || location.origin;
+    keyEl.value = localStorage.getItem('cs_l_key') || '';
+    document.getElementById('load').onclick = async () => {
+      localStorage.setItem('cs_l_base', baseEl.value);
+      localStorage.setItem('cs_l_key', keyEl.value);
+      const r = await fetch(baseEl.value.replace(/\/$/, '') + '/api/v1/admin/iot/devices', { headers: { 'X-Admin-Key': keyEl.value } });
+      const data = await r.json();
+      const tbody = document.getElementById('rows');
+      tbody.innerHTML = '';
+      (data.devices || []).forEach(d => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="mono">${d.agent_id.slice(0,8)}…</td><td>${d.platform || '—'}</td><td>${d.status}</td><td>${d.enrolled_to_customer ? 'yes' : 'no'}</td><td>${d.region || '—'}</td><td>${d.allocated_gb}</td>`;
+        tbody.appendChild(tr);
+      });
+    };
+  </script>
+</body>
+</html>

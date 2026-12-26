@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.db
+.agent_state/
+crowdstorage.db
+server/data/
+mobile/node_modules/
+mobile/.expo/

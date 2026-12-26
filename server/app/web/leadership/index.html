@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CrowdStorage Leadership</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .card { background: #f4f4f5; border-radius: 10px; padding: 14px; }
+    .card h3 { margin: 0 0 8px; font-size: 0.85rem; color: #555; text-transform: uppercase; }
+    .val { font-size: 1.6rem; font-weight: 700; }
+    input { width: 100%; margin: 4px 0; }
+    canvas { max-width: 100%; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Leadership dashboard</h1>
+  <p>Supply · demand · platform — auto-refresh 60s. Pair with Grafana + <code>/admin/metrics/prometheus</code>.</p>
+  <label>API base <input id="base" /></label>
+  <label>Admin key <input id="key" type="password" /></label>
+  <button id="save">Save</button>
+  <button id="go">Refresh</button>
+  <p id="err" style="color:#b45309"></p>
+  <div class="grid" id="grid"></div>
+  <canvas id="chart" height="120"></canvas>
+  <script>
+    const base = document.getElementById('base');
+    const key = document.getElementById('key');
+    base.value = localStorage.getItem('cs_l_base') || 'http://127.0.0.1:8000';
+    key.value = localStorage.getItem('cs_l_key') || '';
+    document.getElementById('save').onclick = () => {
+      localStorage.setItem('cs_l_base', base.value);
+      localStorage.setItem('cs_l_key', key.value);
+    };
+    const history = [];
+    function card(title, val) {
+      const d = document.createElement('div');
+      d.className = 'card';
+      d.innerHTML = `<h3>${title}</h3><div class="val">${val}</div>`;
+      return d;
+    }
+    async function load() {
+      const err = document.getElementById('err');
+      err.textContent = '';
+      try {
+        const r = await fetch(base.value.replace(/\/$/, '') + '/api/v1/admin/metrics', {
+          headers: { 'X-Admin-Key': key.value },
+        });
+        if (!r.ok) throw new Error(r.status);
+        const m = await r.json();
+        const g = document.getElementById('grid');
+        g.innerHTML = '';
+        g.appendChild(card('Active hosts', m.supply.active_agents));
+        g.appendChild(card('Fill rate', (m.supply.fill_rate * 100).toFixed(1) + '%'));
+        g.appendChild(card('Proof pass', (m.supply.proof_pass_rate * 100).toFixed(1) + '%'));
+        g.appendChild(card('Logical GB', m.demand.logical_gb));
+        g.appendChild(card('Rebuild queue', m.platform.rebuild_queue_depth));
+        g.appendChild(card('Oldest rebuild (h)', m.platform.rebuild_oldest_hours));
+        history.push(m.platform.rebuild_queue_depth);
+        if (history.length > 30) history.shift();
+        drawChart();
+        const e = await fetch(base.value.replace(/\/$/, '') + '/api/v1/admin/unit-economics', {
+          headers: { 'X-Admin-Key': key.value },
+        });
+        if (e.ok) {
+          const u = await e.json();
+          g.appendChild(card('Median re-replica (h)', u.rebuild_median_hours));
+          g.appendChild(card('Relay GB/mo', u.relay_gb_month));
+        }
+      } catch (ex) {
+        err.textContent = String(ex);
+      }
+    }
+    function drawChart() {
+      const c = document.getElementById('chart');
+      const ctx = c.getContext('2d');
+      const w = c.width = c.offsetWidth * 2;
+      const h = c.height * 2;
+      ctx.clearRect(0, 0, w, h);
+      if (history.length < 2) return;
+      const max = Math.max(...history, 1);
+      ctx.strokeStyle = '#2563eb';
+      ctx.beginPath();
+      history.forEach((v, i) => {
+        const x = (i / (history.length - 1)) * (w - 20) + 10;
+        const y = h - 10 - (v / max) * (h - 20);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+    document.getElementById('go').onclick = load;
+    load();
+    setInterval(load, 60000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "CrowdStorage Host",
+    "slug": "crowdstorage-mobile-agent",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "crowdstorage",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.crowdstorage.host",
+      "infoPlist": {
+        "UIBackgroundModes": ["fetch", "processing"]
+      }
+    },
+    "android": {
+      "package": "com.crowdstorage.host",
+      "permissions": [
+        "ACCESS_NETWORK_STATE",
+        "INTERNET",
+        "FOREGROUND_SERVICE",
+        "WAKE_LOCK",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "usesCleartextTraffic": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "./plugins/withAndroidForegroundService.js",
+      [
+        "expo-background-fetch",
+        {
+          "backgroundFetch": true
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    }
+  }
+}

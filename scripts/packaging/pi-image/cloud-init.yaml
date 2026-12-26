@@ -1,0 +1,27 @@
+#cloud-config
+packages:
+  - python3-venv
+  - python3-pip
+  - git
+write_files:
+  - path: /etc/systemd/system/crowdstorage-agent.service
+    content: |
+      [Unit]
+      Description=CrowdStorage Host Agent
+      After=network-online.target
+      [Service]
+      Type=simple
+      User=pi
+      WorkingDirectory=/opt/crowdstorage/agent
+      ExecStart=/opt/crowdstorage/agent/.venv/bin/python -m agent.cli run
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - mkdir -p /opt/crowdstorage
+  - git clone https://github.com/your-org/crowdstorage.git /opt/crowdstorage/src || true
+  - cp -r /opt/crowdstorage/src/agent /opt/crowdstorage/agent
+  - python3 -m venv /opt/crowdstorage/agent/.venv
+  - /opt/crowdstorage/agent/.venv/bin/pip install -r /opt/crowdstorage/agent/requirements.txt
+  - systemctl daemon-reload
+  - systemctl enable crowdstorage-agent

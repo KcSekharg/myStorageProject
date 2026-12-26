@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Company console — IoT &amp; fleet</title>
+  <link rel="stylesheet" href="/web/shared/app.css" />
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <h1>Company console</h1>
+      <nav class="nav">
+        <a href="#" class="active" data-tab="overview">Overview</a>
+        <a href="#" data-tab="fleet">IoT devices</a>
+        <a href="#" data-tab="storage">Storage</a>
+        <a href="#" data-tab="billing">Billing</a>
+        <a href="#" data-tab="security">Security</a>
+        <a href="/onboard/customer">New org</a>
+      </nav>
+    </header>
+    <div id="auth" class="card">
+      <label>API base<input id="base" /></label>
+      <label style="margin-top:0.5rem">API key<input id="key" type="password" /></label>
+      <p style="margin-top:0.75rem"><button type="button" id="save-auth">Connect</button></p>
+    </div>
+    <div id="tab-overview" class="hidden">
+      <div class="grid" id="kpis"></div>
+      <div class="card"><h3>Usage estimate</h3><pre id="usage" class="mono"></pre></div>
+    </div>
+    <div id="tab-fleet" class="hidden">
+      <div class="card">
+        <h3>Enroll a device</h3>
+        <p style="color:var(--muted);font-size:0.9rem">Create a token, then paste it in the <a href="/app/host">host device app</a> on the edge agent.</p>
+        <div class="grid" style="margin-top:0.75rem">
+          <label>Label<input id="tok-label" placeholder="factory-line-3" /></label>
+          <label>Device type<select id="tok-type">
+            <option value="iot_gateway">IoT gateway</option>
+            <option value="edge_box">Edge box</option>
+            <option value="raspberry_pi">Raspberry Pi</option>
+            <option value="industrial_pc">Industrial PC</option>
+            <option value="mobile">Mobile</option>
+          </select></label>
+        </div>
+        <p style="margin-top:0.75rem"><button type="button" id="btn-token">Create enrollment token</button></p>
+        <pre id="token-out" class="mono hidden"></pre>
+      </div>
+      <div class="card">
+        <h3>Fleet devices</h3>
+        <table><thead><tr><th>Label</th><th>Type</th><th>Status</th><th>Region</th><th>Storage</th><th>Chunks</th><th>Actions</th></tr></thead><tbody id="fleet-rows"></tbody></table>
+      </div>
+    </div>
+    <div id="tab-billing" class="hidden">
+      <div class="card">
+        <h3>Billing</h3>
+        <pre id="billing-out" class="mono"></pre>
+        <p style="margin-top:0.75rem"><button type="button" id="btn-billing-refresh">Refresh billing</button></p>
+      </div>
+    </div>
+    <div id="tab-security" class="hidden">
+      <div class="card">
+        <h3>API key</h3>
+        <p style="color:var(--muted);font-size:0.9rem">Rotating invalidates the previous key immediately.</p>
+        <p style="margin-top:0.75rem"><button type="button" class="danger" id="btn-rotate-key">Rotate API key</button></p>
+        <pre id="new-key-out" class="mono hidden"></pre>
+      </div>
+      <div class="card">
+        <h3>Email verification</h3>
+        <p id="email-status" style="color:var(--muted)"></p>
+        <p style="margin-top:0.75rem"><button type="button" class="secondary" id="btn-verify-email">Send verification email</button></p>
+      </div>
+      <div class="card"><h3>Key audit log</h3><pre id="audit-out" class="mono"></pre></div>
+    </div>
+    <div id="tab-storage" class="hidden">
+      <div class="card">
+        <h3>Buckets</h3>
+        <div class="grid"><label>Name<input id="new-bucket" placeholder="telemetry-archive" /><button type="button" id="btn-bucket" class="secondary" style="margin-top:1.5rem">Create</button></div>
+        <ul id="bucket-list"></ul>
+      </div>
+      <div class="card"><h3>SLA</h3><table><thead><tr><th>Object</th><th>Replicas</th><th>Status</th></tr></thead><tbody id="sla-rows"></tbody></table></div>
+    </div>
+    <p id="err" style="color:var(--danger)"></p>
+  </div>
+  <script>
+    const baseEl = document.getElementById('base');
+    const keyEl = document.getElementById('key');
+    baseEl.value = localStorage.getItem('cs_api_base') || location.origin;
+    keyEl.value = localStorage.getItem('cs_customer_key') || '';
+    const hdr = () => ({ 'X-Api-Key': keyEl.value, 'Content-Type': 'application/json' });
+    const api = (path, opts = {}) => fetch(baseEl.value.replace(/\/$/, '') + path, { ...opts, headers: { ...hdr(), ...(opts.headers || {}) } });
+    document.getElementById('save-auth').onclick = () => {
+      localStorage.setItem('cs_api_base', baseEl.value);
+      localStorage.setItem('cs_customer_key', keyEl.value);
+      loadAll();
+    };
+    let tab = 'overview';
+    document.querySelectorAll('[data-tab]').forEach(a => a.onclick = (e) => {
+      e.preventDefault();
+      tab = a.dataset.tab;
+      document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+      ['overview', 'fleet', 'storage', 'billing', 'security'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
+    });
+    async function loadAll() {
+      document.getElementById('auth').style.display = keyEl.value ? 'none' : 'block';
+      if (!keyEl.value) return;
+      ['tab-overview','tab-fleet','tab-storage','tab-billing','tab-security'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== 'tab-' + tab));
+      const err = document.getElementById('err'); err.textContent = '';
+      try {
+        const me = await (await api('/api/v1/customers/me')).json();
+        const usage = await (await api('/api/v1/customers/me/usage-estimate')).json();
+        const fleet = await (await api('/api/v1/customers/me/fleet/devices')).json();
+        const buckets = await (await api('/api/v1/customers/me/buckets')).json();
+        const sla = await (await api('/api/v1/storage/customers/me/sla-dashboard')).json();
+        document.getElementById('kpis').innerHTML = `
+          <div class="card"><h3>Company</h3><div class="val">${me.company_name}</div></div>
+          <div class="card"><h3>Devices</h3><div class="val">${fleet.length}</div></div>
+          <div class="card"><h3>Logical GB</h3><div class="val">${sla.logical_gb}</div></div>
+          <div class="card"><h3>Est. monthly</h3><div class="val">$${usage.estimated_usd}</div></div>`;
+        document.getElementById('usage').textContent = JSON.stringify(usage, null, 2);
+        const fr = document.getElementById('fleet-rows'); fr.innerHTML = '';
+        fleet.forEach(d => {
+          const tr = document.createElement('tr');
+          const st = d.status === 'active' ? 'ok' : 'warn';
+          tr.innerHTML = `<td>${d.device_label}</td><td>${d.device_type}</td><td><span class="badge ${st}">${d.status}</span></td><td>${d.region || '—'}</td><td>${d.allocated_gb} GB</td><td>${d.active_chunk_assignments}</td>`;
+          const actions = document.createElement('td');
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'danger';
+          remove.textContent = 'Remove';
+          remove.onclick = async () => {
+            if (!confirm(`Remove ${d.device_label} from this company fleet? The provider account will not be deleted.`)) return;
+            try {
+              const response = await api(`/api/v1/customers/me/fleet/devices/${encodeURIComponent(d.device_id)}`, { method: 'DELETE' });
+              const result = await response.json();
+              if (!response.ok) throw new Error(result.detail || `Request failed (${response.status})`);
+              await loadAll();
+            } catch (e) {
+              err.textContent = e instanceof Error ? e.message : String(e);
+            }
+          };
+          actions.appendChild(remove);
+          tr.appendChild(actions);
+          fr.appendChild(tr);
+        });
+        document.getElementById('bucket-list').innerHTML = buckets.map(b => `<li class="mono">${b.name} (${b.tier})</li>`).join('') || '<li>No buckets</li>';
+        const sr = document.getElementById('sla-rows'); sr.innerHTML = '';
+        if (tab === 'billing') await loadBilling();
+        if (tab === 'security') await loadSecurity(me);
+        (sla.objects || []).forEach(o => {
+          const tr = document.createElement('tr');
+          const cls = o.restore_status === 'available' ? 'ok' : 'warn';
+          tr.innerHTML = `<td>${o.key}</td><td>${o.active_replicas}/${o.replica_target}</td><td><span class="badge ${cls}">${o.restore_status}</span></td>`;
+          sr.appendChild(tr);
+        });
+      } catch (e) { err.textContent = String(e); }
+    }
+    document.getElementById('btn-token').onclick = async () => {
+      const r = await api('/api/v1/customers/me/fleet/enrollment-tokens', {
+        method: 'POST',
+        body: JSON.stringify({ label: document.getElementById('tok-label').value, device_type: document.getElementById('tok-type').value }),
+      });
+      const data = await r.json();
+      const out = document.getElementById('token-out');
+      out.classList.remove('hidden');
+      out.textContent = data.enrollment_token + '\n\n' + data.message;
+    };
+    document.getElementById('btn-bucket').onclick = async () => {
+      await api('/api/v1/customers/me/buckets', { method: 'POST', body: JSON.stringify({ name: document.getElementById('new-bucket').value }) });
+      loadAll();
+    };
+    async function loadBilling() {
+      const r = await api('/api/v1/billing/customers/me');
+      document.getElementById('billing-out').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    async function loadSecurity(me) {
+      document.getElementById('email-status').textContent = me.email_verified ? 'Email verified' : 'Email not verified';
+      const audit = await (await api('/api/v1/customers/me/api-key-audit')).json();
+      document.getElementById('audit-out').textContent = JSON.stringify(audit.events, null, 2);
+    }
+    document.getElementById('btn-billing-refresh').onclick = () => loadBilling();
+    document.getElementById('btn-rotate-key').onclick = async () => {
+      if (!confirm('Rotate API key? Save the new key before closing this dialog.')) return;
+      const rot = await (await api('/api/v1/customers/me/rotate-api-key', { method: 'POST' })).json();
+      keyEl.value = rot.api_key;
+      localStorage.setItem('cs_customer_key', rot.api_key);
+      const out = document.getElementById('new-key-out');
+      out.classList.remove('hidden');
+      out.textContent = rot.api_key + '\n\n' + rot.message;
+      loadAll();
+    };
+    document.getElementById('btn-verify-email').onclick = async () => {
+      const r = await api('/api/v1/customers/me/send-verification-email', { method: 'POST' });
+      alert((await r.json()).message || 'Sent');
+    };
+    if (keyEl.value) loadAll();
+  </script>
+</body>
+</html>

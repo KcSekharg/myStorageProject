@@ -1,0 +1,16 @@
+[Unit]
+Description=CrowdStorage edge agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/crowdstorage/agent
+EnvironmentFile=-/opt/crowdstorage/agent/.env
+Environment=SERVER_URL=https://api.yourcrowdstorage.com
+ExecStart=/opt/crowdstorage/agent/.venv/bin/python -m agent.cli run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
